@@ -12,7 +12,7 @@ source:
   sha256: c7f3f2678696fd9479c10ccacc3d8239993a11d9d5e909f9e1b93a20298802f1
 
 build:
-  number: 0
+  number: 1
   dynamic_linking:
     missing_dso_allowlist:
       - if: osx
@@ -43,7 +43,8 @@ requirements:
     - if: linux or win
       then: ${{ pin_compatible('freeglut') }}
   run_exports:
-    - ${{ pin_subpackage('jasper') }}
+    # SO broke with a 4.3 release
+    - ${{ pin_subpackage('jasper', upper_bound='x.x') }}
 
 tests:
   - script:
